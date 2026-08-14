@@ -1,78 +1,183 @@
-> ⚠️ This repo is a starting point, not a solution. 
-> You will get stuck. That's the point. Google is your best friend.
-
 # Auth System
 
-> A complete authentication system with register, login, JWT tokens and password hashing.
+A secure authentication system built using Node.js, Express, PostgreSQL, JWT, and bcrypt.
 
-## What You Will Learn
-- How authentication actually works under the hood
-- How to hash passwords securely with bcrypt
-- How to create and verify JWT tokens
-- How to protect routes with middleware
+## Features
+
+- User Registration
+- User Login
+- Password Hashing with bcrypt
+- JWT Authentication
+- Protected Routes
+- User Profile Endpoint
+- PostgreSQL Database Integration
+- Input Validation
+- Duplicate Email Handling
+- Error Handling for Invalid Credentials and Tokens
 
 ## Tech Stack
+
 - Node.js
-- Express
+- Express.js
 - PostgreSQL
 - bcrypt
-- JSON Web Tokens (JWT)
-- Railway (deployment)
-
-## Getting Started
-
-### Prerequisites
-- Node.js 18+ installed
-- PostgreSQL installed locally or a free Railway database
-- A free Railway account
-
-### Installation
-```bash
-git clone https://github.com/thanos.zip/auth-system
-cd auth-system
-npm install
-cp .env.example .env
-# Fill in your database URL and JWT secret in .env
-npm run dev
-```
+- JSON Web Token (JWT)
+- dotenv
+- nodemon
 
 ## Project Structure
-```
+
+```text
 auth-system/
 ├── src/
-│   ├── index.js                  # Server entry point
-│   ├── routes/
-│   │   └── auth.js               # Register and login routes here
 │   ├── controllers/
-│   │   └── authController.js     # Business logic here
+│   │   └── authController.js
+│   ├── db/
+│   │   └── index.js
 │   ├── middleware/
-│   │   └── verifyToken.js        # JWT verification middleware here
+│   │   └── verifyToken.js
 │   ├── models/
-│   │   └── user.js               # Database queries here
-│   └── db/
-│       └── index.js              # Database connection here
-├── .env.example
+│   │   └── user.js
+│   ├── routes/
+│   │   └── auth.js
+│   └── index.js
+├── .gitignore
 ├── package.json
+├── package-lock.json
 └── README.md
 ```
 
-## What To Build
-- Create a users table in PostgreSQL with id, email, password, created_at
-- POST /register — validate input, hash password, save user, return JWT
-- POST /login — find user, compare password hash, return JWT
-- GET /profile — protected route, verify JWT middleware, return user data
-- Handle errors properly — duplicate email, wrong password, expired token
-- Deploy on Railway
+## API Endpoints
 
-## Stretch Goals
-- Add refresh tokens so users stay logged in longer
-- Add email verification on register
-- Add OAuth — let users sign in with Google
+### Register User
 
-## Resources
-- https://jwt.io/introduction
-- https://www.npmjs.com/package/bcrypt
-- https://railway.app/docs
+```http
+POST /register
+```
 
----
-Built for [@thanos.zip](https://instagram.com/thanos.zip) followers.
+Request Body:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+Response:
+
+```json
+{
+  "message": "User created successfully",
+  "token": "JWT_TOKEN",
+  "user": {
+    "id": 1,
+    "email": "user@example.com"
+  }
+}
+```
+
+### Login User
+
+```http
+POST /login
+```
+
+Request Body:
+
+```json
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+```
+
+Response:
+
+```json
+{
+  "message": "Login successful",
+  "token": "JWT_TOKEN"
+}
+```
+
+### Get Profile
+
+```http
+GET /profile
+```
+
+Headers:
+
+```text
+Authorization: Bearer JWT_TOKEN
+```
+
+Response:
+
+```json
+{
+  "user": {
+    "id": 1,
+    "email": "user@example.com",
+    "created_at": "2026-08-14T05:38:33.027Z"
+  }
+}
+```
+
+## Database Schema
+
+```sql
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## Installation
+
+```bash
+git clone <repository-url>
+cd auth-system
+npm install
+```
+
+Create a `.env` file:
+
+```env
+DATABASE_URL=your_database_url
+JWT_SECRET=your_secret_key
+PORT=3000
+```
+
+Run the server:
+
+```bash
+npm run dev
+```
+
+## Testing
+
+Test the endpoints using:
+
+- Thunder Client
+- Postman
+- Insomnia
+
+## Learning Outcomes
+
+Through this project I learned:
+
+- Authentication workflow
+- Password hashing using bcrypt
+- JWT token generation and verification
+- Route protection with middleware
+- PostgreSQL integration with Node.js
+- REST API development
+- Git and GitHub workflow
+
+## Author
+
+Bhavya Nilakshi
